@@ -1,5 +1,5 @@
 /** Piso absoluto do sistema */
-export const MES_ABSOLUTO = "2026-05";
+export const MES_ABSOLUTO = "2027-01";
 
 /** Mês mínimo navegável: max(MES_ABSOLUTO, mês civil atual − 1) */
 export function getMesMinimo() {
@@ -11,9 +11,10 @@ export function getMesMinimo() {
   return candidato < MES_ABSOLUTO ? MES_ABSOLUTO : candidato;
 }
 
-/** Mês máximo navegável: Dezembro do ano corrente */
+/** Mês máximo navegável: Dezembro de 2027 */
+export const MES_MAXIMO = "2027-12";
 export function getMesMaximo() {
-  return `${new Date().getFullYear()}-12`;
+  return MES_MAXIMO;
 }
 
 /** Mês civil atual (YYYY-MM), sem regra de planejamento. Usado exclusivamente pelo EBD. */

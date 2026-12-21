@@ -46,7 +46,7 @@ import { AlertTriangle } from "lucide-react";
 // ─── Helpers de controle de mês ──────────────────────────────────────────────
 
 /** Piso absoluto do sistema */
-const MES_ABSOLUTO = "2026-05";
+const MES_ABSOLUTO = "2027-01";
 
 /** Mês mínimo navegável: max(MES_ABSOLUTO, mês civil atual − 1) */
 function getMesMinimo() {
@@ -58,7 +58,7 @@ function getMesMinimo() {
 
 /** Mês máximo navegável: Dezembro do ano corrente */
 function getMesMaximo() {
-  return `${new Date().getFullYear()}-12`;
+  return "2027-12";
 }
 
 /**
