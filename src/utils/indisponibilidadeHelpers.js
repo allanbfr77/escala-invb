@@ -1,3 +1,5 @@
+import { chaveLegada } from "./nomeExibicao";
+
 /** Chave de indisponibilidade alinhada ao Firestore e à sidebar: "YYYY-MM-DD|turno" */
 export function chaveIndisponibilidadeColuna(dataObj) {
   const turno = dataObj.turno ?? "único";
@@ -12,7 +14,7 @@ export function estaIndisponivelTodoMes(pessoa, datas, indisponiveisMap) {
   const total = datas?.length ?? 0;
   if (total === 0) return false;
 
-  const set = indisponiveisMap?.[pessoa.toLowerCase()];
+  const set = indisponiveisMap?.[chaveLegada(pessoa)];
   if (!set?.size) return false;
 
   let indisp = 0;
@@ -29,7 +31,7 @@ export function estaIndisponivelTodoMesFromSet(pessoa, datas, indispSet) {
   const total = datas?.length ?? 0;
   if (total === 0) return false;
 
-  const pl = pessoa.toLowerCase();
+  const pl = chaveLegada(pessoa);
   let indisp = 0;
   for (const d of datas) {
     const turno = d.turno ?? "único";

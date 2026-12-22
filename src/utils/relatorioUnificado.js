@@ -4,7 +4,7 @@ import { pessoasPorMinisterio } from "../data/pessoas";
 import { chaveIndisponibilidadeColuna, estaIndisponivelTodoMes } from "./indisponibilidadeHelpers";
 import { turnoSalvoEscala } from "./escalaDisponibilidade";
 import { canonicalizarFuncaoEscala } from "./gridAbreviacoes";
-import { pessoaNomeFirestore, expandirPessoasEscala } from "./nomeExibicao";
+import { pessoaNomeFirestore, expandirPessoasEscala, chaveLegada } from "./nomeExibicao";
 
 export const MINISTERIOS_IDS = ["comunicacao", "louvor", "recepcao", "infantil"];
 
@@ -429,7 +429,7 @@ function calcularIndisponibilidades(indispMap, datasPorMinisterio) {
 
     for (const pessoa of pessoas) {
       if (isExcluidaRelatorioGeral(pessoa)) continue;
-      const pl = pessoa.toLowerCase();
+      const pl = chaveLegada(pessoa);
       const setDatas = mapMid[pl];
       if (!setDatas?.size) continue;
 

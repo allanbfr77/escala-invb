@@ -3529,3 +3529,11 @@ code {
     font-size: 10px;
   }
 }
+
+/* Nomes longos (ex.: BIANCA MADUREIRA) quebram em duas linhas em vez de cortar. */
+.planilha-louvor-select-trigger .planilha-louvor-select-valor,
+.planilha-mobile-select .planilha-louvor-select-valor {
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-overflow: clip;
+}

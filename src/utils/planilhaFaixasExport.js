@@ -136,7 +136,7 @@ function buildBlocoFaixaHTML(faixa, { ministerioId, funcoes, escalas, LT, thBase
     for (const dataObj of colunasAtivas) {
       const cel = valorCelulaExport(escalas, dataObj, funcao, LT, ministerioId);
       tbody += `<td style="${cellBorder}padding:8px 6px;text-align:center;vertical-align:middle;background:${cel.bg};">
-        <span style="display:block;max-width:100%;overflow:hidden;text-overflow:clip;font-size:${EXPORT_FONT.celula}px;font-weight:500;color:${cel.color};font-family:'Outfit',sans-serif;white-space:nowrap;line-height:1.25;letter-spacing:-0.01em;">${cel.html}</span>
+        <span style="display:block;max-width:100%;overflow-wrap:break-word;font-size:${EXPORT_FONT.celula}px;font-weight:500;color:${cel.color};font-family:'Outfit',sans-serif;white-space:normal;line-height:1.25;letter-spacing:-0.01em;">${cel.html}</span>
       </td>`;
     }
     tbody += "</tr>";

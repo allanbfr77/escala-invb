@@ -4,7 +4,7 @@ import { db } from "../firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { pessoasPorMinisterio } from "../data/pessoas";
 import { formatarData } from "../utils/dateHelper";
-import { nomeParaExibicao } from "../utils/nomeExibicao";
+import { nomeParaExibicao, chaveLegada } from "../utils/nomeExibicao";
 import BotaoVoltar from "./BotaoVoltar";
 
 const MINISTERIOS = {
@@ -24,7 +24,7 @@ export default function CrossMinistryInfo({ ministerioId, mes, theme: t, onVolta
     const pessoas = pessoasPorMinisterio[ministerioId] || [];
     if (pessoas.length === 0) { setLoading(false); return; }
 
-    const pessoasLower = new Set(pessoas.map(p => p.toLowerCase()));
+    const pessoasLower = new Set(pessoas.map(chaveLegada));
     const [ano, mesNum] = mes.split("-");
     const inicio = `${ano}-${mesNum}-01`;
     const fim = `${ano}-${mesNum}-${new Date(ano, mesNum, 0).getDate()}`;

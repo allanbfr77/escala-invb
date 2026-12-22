@@ -7,6 +7,7 @@ import { accentAlpha } from "../constants/theme";
 import { useEscalasCruzadas } from "../hooks/useEscalasCruzadas";
 import { useIndisponibilidadesMinisterio } from "../hooks/useIndisponibilidadesMinisterio";
 import { IconeMinisterio } from "../utils/ministerioIcons";
+import { chaveLegada } from "../utils/nomeExibicao";
 import {
   contarResumoBloqueiosIndisponibilidade,
   getEscalaExterna,
@@ -97,7 +98,7 @@ export default function IndisponibilidadeModal({ aberto, onFechar, ministerioId,
 
   const pessoas = pessoasPorMinisterio[ministerioId] || [];
   const pessoasLowerSet = useMemo(
-    () => new Set(pessoas.map((p) => p.toLowerCase())),
+    () => new Set(pessoas.map(chaveLegada)),
     [pessoas]
   );
   const { indisponiveisMap, loading } = useIndisponibilidadesMinisterio(
@@ -120,12 +121,12 @@ export default function IndisponibilidadeModal({ aberto, onFechar, ministerioId,
 
   useEffect(() => {
     if (!aberto || !expandida) return;
-    const cabecalho = document.getElementById(`indisp-trigger-${expandida.toLowerCase()}`);
+    const cabecalho = document.getElementById(`indisp-trigger-${chaveLegada(expandida)}`);
     scrollCabecalhoAoTopo(cabecalho, listaRef.current);
   }, [expandida, aberto]);
 
   const toggleData = async (pessoaNome, data, turno) => {
-    const key = pessoaNome.toLowerCase();
+    const key = chaveLegada(pessoaNome);
     const chave = `${data}|${turno ?? "único"}`;
     const atual = new Set(indisponiveisMap[key] || []);
 
@@ -156,11 +157,11 @@ export default function IndisponibilidadeModal({ aberto, onFechar, ministerioId,
   };
 
   const getDatasIndisponiveis = (pessoaNome) => {
-    return indisponiveisMap[pessoaNome.toLowerCase()] || new Set();
+    return indisponiveisMap[chaveLegada(pessoaNome)] || new Set();
   };
 
   const salvarDatasPessoa = async (pessoaNome, datasSet) => {
-    const key = pessoaNome.toLowerCase();
+    const key = chaveLegada(pessoaNome);
     const datasNormalizadas = new Set(datasSet || []);
 
     setSalvando(prev => ({ ...prev, [key]: true }));
@@ -260,7 +261,7 @@ export default function IndisponibilidadeModal({ aberto, onFechar, ministerioId,
             </div>
           ) : (
             pessoas.map(pessoa => {
-              const key = pessoa.toLowerCase();
+              const key = chaveLegada(pessoa);
               const indisponiveis = getDatasIndisponiveis(pessoa);
               const aberta = expandida === pessoa;
               const isSalvando = salvando[key];

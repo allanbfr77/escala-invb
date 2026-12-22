@@ -8,7 +8,7 @@ import { pessoasPorMinisterio, pessoasPorFuncaoLouvor, pessoasPorFuncaoInfantil,
 import { formatarData } from "../utils/dateHelper";
 import { podeEditarMinisterio } from "../utils/permissions";
 import { ministerioPermiteEscalaFlexivel } from "../utils/regrasMinisterio";
-import { nomeParaExibicao, pessoaNomeFirestore } from "../utils/nomeExibicao";
+import { nomeParaExibicao, pessoaNomeFirestore, chaveLegada } from "../utils/nomeExibicao";
 import { pessoaJaEscaladaNoMesmoMinisterioNoCulto } from "../utils/escalaDisponibilidade";
 import { pessoaEscaladaEmOutroMinisterioNoCulto } from "../utils/escalasCruzadas";
 import { useEscalasCruzadas } from "../hooks/useEscalasCruzadas";
@@ -287,7 +287,7 @@ export default function SidebarFiltros({
 
   const pessoasDoMinisterio = pessoasPorMinisterio[ministerioSelecionado] || [];
   const pessoasLowerSet = useMemo(
-    () => new Set(pessoasDoMinisterio.map((p) => p.toLowerCase())),
+    () => new Set(pessoasDoMinisterio.map(chaveLegada)),
     [pessoasDoMinisterio]
   );
   const { mapa: escalasCruzadasMap } = useEscalasCruzadas({

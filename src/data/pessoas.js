@@ -3,7 +3,7 @@ const LISTA_PESSOAS_COMUNICACAO = [
   "ALAN",
   "ALEX",
   "A. BEATRIZ",
-  "BIANCA",
+  "BIANCA ROCHA",
   "JEAN",
   "JOÃO",
   "MATHEUS",
@@ -26,18 +26,18 @@ export const pessoasPorFuncaoLouvor = {
   "MÚSICO 2":    ["A. BEATRIZ", "LÉO", "MATHEUS", "MEDEIROS", "ZEMA"],
   "MÚSICO 3":    ["A. BEATRIZ", "LÉO", "MATHEUS", "MEDEIROS", "ZEMA"],
   "MÚSICO 4":    ["A. BEATRIZ", "LÉO", "MATHEUS", "MEDEIROS", "ZEMA"],
-  "MESA DE SOM": ["ALAN", "A. BEATRIZ", "BIANCA", "JEAN", "MEDEIROS"],
+  "MESA DE SOM": ["ALAN", "A. BEATRIZ", "BIANCA ROCHA", "JEAN", "MEDEIROS"],
 };
 
 export const pessoasPorFuncaoRecepcao = {
   "INTRODUTOR":  ["ALFREDO", "ATAYDE", "JOÃO", "MARCIO", "SALATHIEL", "WELLINGTON"],
-  "INTRODUTORA": ["BIANCA M.", "CLAUDIA", "CLEUSA", "FRANCISCA", "HELENA", "LIA", "LUCIANA F.", "LUCIANE MARTINS", "MARILDA", "MIRIAN", "ROSE"],
+  "INTRODUTORA": ["BIANCA MADUREIRA", "CLAUDIA", "CLEUSA", "FRANCISCA", "HELENA", "LIA", "LUCIANA F.", "LUCIANE MARTINS", "MARILDA", "MIRIAN", "ROSE"],
 };
 
 export const pessoasPorFuncaoInfantil = {
-  "BERÇÁRIO": ["BIANCA", "CELIANA", "CRIS", "ELIZANGELA", "MARILDA", "MARILIA", "RAPHAELA", "VANESSA H."],
-  "MATERNAL": ["ALAN", "A. BEATRIZ", "ELIZANGELA", "FRANCISCA", "LUCIANE MARTINS", "LUCYENE PAULINO", "MARILIA", "MEDEIROS", "RAPHAELA", "SEBASTIANA", "SUELLEN"],
-  "JUNIORES": ["ALAN", "ALESSANDRO", "A. BEATRIZ", "LUCIANE MARTINS", "MARILIA", "MEDEIROS", "PR. MARCIO", "RAPHAELA", "VANESSA R."],
+  "BERÇÁRIO": ["BIANCA ROCHA", "CELIANA", "ELIZANGELA", "MARILDA", "MARILIA", "RAPHAELA", "VANESSA H."],
+  "MATERNAL": ["ALAN", "A. BEATRIZ", "BIANCA MADUREIRA", "ELIZANGELA", "FRANCISCA", "LUCIANE MARTINS", "LUCYENE PAULINO", "MARILIA", "MEDEIROS", "RAPHAELA", "SEBASTIANA", "SUELLEN"],
+  "JUNIORES": ["ALAN", "ALESSANDRO", "A. BEATRIZ", "LUCIANE MARTINS", "MARILIA", "PR. MARCIO", "RAPHAELA", "VANESSA R."],
 };
 
 export const pessoasPorMinisterio = {
@@ -47,9 +47,9 @@ export const pessoasPorMinisterio = {
     "ALAN",
     "ALESSANDRO",
     "A. BEATRIZ",
-    "BIANCA",
+    "BIANCA MADUREIRA",
+    "BIANCA ROCHA",
     "CELIANA",
-    "CRIS",
     "ELIZANGELA",
     "FRANCISCA",
     "LUCIANE MARTINS",
@@ -69,7 +69,7 @@ export const pessoasPorMinisterio = {
     "ALAN",
     "ALESSANDRO",
     "A. BEATRIZ",
-    "BIANCA",
+    "BIANCA ROCHA",
     "CRIS",
     "DANIELA",
     "ELIZANGELA",
@@ -90,7 +90,7 @@ export const pessoasPorMinisterio = {
   recepcao: [
     "ALFREDO",
     "ATAYDE",
-    "BIANCA M.",
+    "BIANCA MADUREIRA",
     "CLAUDIA",
     "CLEUSA",
     "FRANCISCA",

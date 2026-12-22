@@ -22,7 +22,7 @@ import { pessoasPorMinisterio } from "../data/pessoas";
 import { podeEditarMinisterio, hasMasterAccess } from "../utils/permissions";
 import { formatarData } from "../utils/dateHelper";
 import { buildPlanilhaFaixasTableHTML } from "../utils/planilhaFaixasExport";
-import { nomeParaExibicao, normalizarNomePessoa } from "../utils/nomeExibicao";
+import { nomeParaExibicao, normalizarNomePessoa, chaveLegada } from "../utils/nomeExibicao";
 import { estaIndisponivelTodoMesFromSet } from "../utils/indisponibilidadeHelpers";
 import {
   FUNCAO_MESA_SOM,
@@ -337,7 +337,7 @@ function DashboardContent({ ministerioSelecionado, setMinisterioSelecionado, mes
     const funcoes = funcoesPorMinisterio[ministerioSelecionado] || [];
     const nomesPorLower = new Map(
       (pessoasPorMinisterio[ministerioSelecionado] || []).map((nome) => [
-        nome.toLowerCase(),
+        chaveLegada(nome),
         formatarNomeTexto(nome),
       ])
     );
@@ -358,7 +358,7 @@ function DashboardContent({ ministerioSelecionado, setMinisterioSelecionado, mes
       const nomes = funcoes.map((funcao) => {
         const pessoa = escalas[`${dataObj.data}-${turnoKey}-${funcao}`];
         if (!pessoa) return "—";
-        return nomesPorLower.get(pessoa.toLowerCase()) || formatarNomeTexto(pessoa);
+        return nomesPorLower.get(chaveLegada(pessoa)) || formatarNomeTexto(pessoa);
       });
 
       const ddmm = `${dataObj.data.slice(8, 10)}/${dataObj.data.slice(5, 7)}`;

@@ -2,7 +2,25 @@
 const NOMES_CANONICOS = {
   "luciana fernandes": "LUCIANA F.",
   "anna beatriz": "A. BEATRIZ",
+  bianca: "BIANCA ROCHA",
+  "bianca m.": "BIANCA MADUREIRA",
+  "bianca m": "BIANCA MADUREIRA",
 };
+
+/**
+ * Pessoas renomeadas: o Firestore continua usando o nome antigo como chave,
+ * para que escalas e indisponibilidades já gravadas sigam valendo.
+ */
+const CHAVES_LEGADAS = {
+  "bianca rocha": "bianca",
+  "bianca madureira": "bianca m.",
+};
+
+/** Chave minúscula (com acentos) usada no Firestore a partir do nome da lista. */
+export function chaveLegada(nome) {
+  const minusculo = String(nome).toLowerCase();
+  return CHAVES_LEGADAS[minusculo] ?? minusculo;
+}
 
 /** Chave de comparação: minúsculas, sem acentos e espaços extras. */
 function chaveComparacaoNome(nome) {
@@ -22,14 +40,24 @@ export function normalizarNomePessoa(nome) {
   const trimmed = nome.trim().replace(/\s+/g, " ");
   if (!trimmed) return nome;
   if (chaveComparacaoNome(trimmed) === "disponivel") return "disponível";
-  return NOMES_CANONICOS[chaveComparacaoNome(trimmed)] ?? trimmed.toUpperCase();
+  // Duplas ("ALAN/BIANCA") são normalizadas nome a nome.
+  return trimmed
+    .split("/")
+    .map((parte) => NOMES_CANONICOS[chaveComparacaoNome(parte)] ?? parte.toUpperCase())
+    .join("/");
 }
 
 /** Valor gravado em Firestore (pessoaNome em minúsculas). */
 export function pessoaNomeFirestore(nome) {
   const canon = normalizarNomePessoa(nome);
   if (canon === "disponível") return canon;
-  return chaveComparacaoNome(canon);
+  return canon
+    .split("/")
+    .map((parte) => {
+      const chave = chaveComparacaoNome(parte);
+      return CHAVES_LEGADAS[chave] ?? chave;
+    })
+    .join("/");
 }
 
 /** Nome formatado para UI, exportação e relatórios. */
