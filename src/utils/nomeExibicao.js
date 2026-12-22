@@ -2,9 +2,9 @@
 const NOMES_CANONICOS = {
   "luciana fernandes": "LUCIANA F.",
   "anna beatriz": "A. BEATRIZ",
-  bianca: "BIANCA ROCHA",
-  "bianca m.": "BIANCA MADUREIRA",
-  "bianca m": "BIANCA MADUREIRA",
+  bianca: "BIANCA R.",
+  "bianca m.": "BIANCA M.",
+  "bianca m": "BIANCA M.",
 };
 
 /**
@@ -12,8 +12,7 @@ const NOMES_CANONICOS = {
  * para que escalas e indisponibilidades já gravadas sigam valendo.
  */
 const CHAVES_LEGADAS = {
-  "bianca rocha": "bianca",
-  "bianca madureira": "bianca m.",
+  "bianca r.": "bianca",
 };
 
 /** Chave minúscula (com acentos) usada no Firestore a partir do nome da lista. */

@@ -2,9 +2,9 @@ import { pessoasPorMinisterio } from "../data/pessoas";
 
 /** Nomes da planilha EBD → grafia do sistema. */
 const EBD_NOME_ALIASES = {
-  "bianca": "BIANCA ROCHA",
-  "bianca m.": "BIANCA MADUREIRA",
-  "bianca m": "BIANCA MADUREIRA",
+  "bianca": "BIANCA R.",
+  "bianca m.": "BIANCA M.",
+  "bianca m": "BIANCA M.",
   "anna beatriz": "A. BEATRIZ",
   "a. beatriz": "A. BEATRIZ",
   "cris medeiros": "CRIS",

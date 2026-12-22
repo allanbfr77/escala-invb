@@ -121,7 +121,7 @@ export function mensagemAlertaAlanBianca(nomeInserido, conflitos) {
     .join("; ");
   const onde = conflitos.length > 1 ? "nestes cultos" : "neste culto";
   return [
-    "A escala conjunta de ALAN e BIANCA ROCHA influencia o Ministério de Comunicações.",
+    "A escala conjunta de ALAN e BIANCA R. influencia o Ministério de Comunicações.",
     `${nomeParceiro} já está ${escalado} ${onde}: ${detalhes}.`,
     `Deseja escalar ${nomeInserido} mesmo assim?`,
   ].join("\n\n");
@@ -131,7 +131,7 @@ export function mensagemAlertaAlanBianca(nomeInserido, conflitos) {
 export async function confirmarAlertaAlanBiancaSeHouver(pedirConfirmacao, nomeInserido, conflitos) {
   if (!conflitos?.length || !pedirConfirmacao) return true;
   return pedirConfirmacao({
-    titulo: "ALAN e BIANCA ROCHA no mesmo turno!",
+    titulo: "ALAN e BIANCA R. no mesmo turno!",
     descricao: mensagemAlertaAlanBianca(nomeInserido, conflitos),
     confirmLabel: "Escalar mesmo assim",
     perigoso: true,

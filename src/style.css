@@ -3530,7 +3530,7 @@ code {
   }
 }
 
-/* Nomes longos (ex.: BIANCA MADUREIRA) quebram em duas linhas em vez de cortar. */
+/* Nomes longos (ex.: LUCYENE PAULINO) quebram em duas linhas em vez de cortar. */
 .planilha-louvor-select-trigger .planilha-louvor-select-valor,
 .planilha-mobile-select .planilha-louvor-select-valor {
   white-space: normal;
