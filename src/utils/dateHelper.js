@@ -46,8 +46,27 @@ export function gerarDatasEscala(anoMes) {
   return resultados;
 }
 
+/**
+ * Cultos adiados. A chave é a data original, que continua sendo usada no banco
+ * (escalas e indisponibilidades); só a data exibida muda.
+ */
+const CULTOS_ADIADOS = {
+  "2027-01-20": { novaData: "2027-01-21", diaSemana: "Quinta", original: "qua 20/01" },
+};
+
+/** Dados do adiamento do culto, ou null. Cultos extras nunca são afetados. */
+export function adiamentoDoCulto(dataObj) {
+  if (!dataObj || dataObj.tipo === "extra") return null;
+  return CULTOS_ADIADOS[dataObj.data] ?? null;
+}
+
+/** Data (YYYY-MM-DD) em que o culto de fato acontece. */
+export function dataDeExibicao(dataStr) {
+  return CULTOS_ADIADOS[dataStr]?.novaData ?? dataStr;
+}
+
 export function formatarData(dataStr, turno, descricao) {
-  const [ano, mes, dia] = dataStr.split("-");
+  const [ano, mes, dia] = (descricao ? dataStr : dataDeExibicao(dataStr)).split("-");
   const data = new Date(ano, mes - 1, dia);
   const diaSemana = data.toLocaleDateString("pt-BR", { weekday: "long" })
     .toUpperCase()

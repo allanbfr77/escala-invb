@@ -1,4 +1,5 @@
 // ===== src/components/RelatorioMinisterio.jsx =====
+import { dataDeExibicao } from "../utils/dateHelper";
 import { useState, useMemo, useCallback } from "react";
 import { AlertTriangle, ChevronDown, ArrowLeft, Calendar } from "lucide-react";
 import BotaoVoltar from "./BotaoVoltar";
@@ -52,7 +53,7 @@ const DIAS_CURTOS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const LIMITE_SEM_ESCALA = 8;
 
 function formatarDataCompacta(dataStr) {
-  const [ano, mes, dia] = dataStr.split("-");
+  const [ano, mes, dia] = dataDeExibicao(dataStr).split("-");
   const data = new Date(Number(ano), Number(mes) - 1, Number(dia));
   return `${DIAS_CURTOS[data.getDay()]} ${dia}/${mes}`;
 }

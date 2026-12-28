@@ -1,3 +1,5 @@
+import { dataDeExibicao } from "./dateHelper";
+
 /** Colunas fixas por faixa (Domingo Manhã / Noite / Quarta) */
 const COLUNAS_POR_FAIXA = 5;
 
@@ -84,7 +86,8 @@ export function montarFaixasPlanilha(datas) {
 
 export function formatarCabecalhoData(dataObj) {
   if (!dataObj) return "";
-  const [, mes, dia] = dataObj.data.split("-");
+  const data = dataObj.tipo === "extra" ? dataObj.data : dataDeExibicao(dataObj.data);
+  const [, mes, dia] = data.split("-");
   const diaMes = `${dia}/${mes}`;
   if (dataObj.tipo === "extra" && dataObj.descricao) {
     return dataObj.descricao.toUpperCase().slice(0, 12);

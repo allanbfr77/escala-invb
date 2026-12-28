@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo, useRef, Fragment } from "rea
 import { createPortal } from "react-dom";
 import { db } from "../firebase";
 import { collection, query, where, getDocs, addDoc, deleteDoc } from "firebase/firestore";
-import { formatarData } from "../utils/dateHelper";
+import { formatarData, adiamentoDoCulto } from "../utils/dateHelper";
 import { chaveIndisponibilidadeColuna } from "../utils/indisponibilidadeHelpers";
 import { pessoaEscaladaEmOutroMinisterioNoCulto } from "../utils/escalasCruzadas";
 import { useEscalasCruzadas } from "../hooks/useEscalasCruzadas";
@@ -868,6 +868,9 @@ export default function PlanilhaMinisterio({
                     >
                       <span className="planilha-mobile-card-data">
                         {formatarData(dataObj.data, dataObj.turno, dataObj.descricao)}
+                        {adiamentoDoCulto(dataObj) && (
+                          <s className="planilha-adiado-original">{adiamentoDoCulto(dataObj).original}</s>
+                        )}
                       </span>
                       <span className="planilha-mobile-card-meta">
                         {stats && (
@@ -1037,6 +1040,7 @@ export default function PlanilhaMinisterio({
                           className={[
                             "planilha-louvor-th-data",
                             idx === 0 ? "planilha-louvor-th-data--inicio-dados" : "",
+                            adiamentoDoCulto(dataObj) ? "planilha-louvor-th-data--adiado" : "",
                           ]
                             .filter(Boolean)
                             .join(" ")}
@@ -1060,7 +1064,14 @@ export default function PlanilhaMinisterio({
                               <rect x="3" y="4" width="18" height="18" rx="2" />
                               <path d="M16 2v4M8 2v4M3 10h18" />
                             </svg>
-                            {formatarCabecalhoData(dataObj)}
+                            {adiamentoDoCulto(dataObj) ? (
+                              <span className="planilha-adiado">
+                                <span>{adiamentoDoCulto(dataObj).diaSemana} {formatarCabecalhoData(dataObj)}</span>
+                                <s>{adiamentoDoCulto(dataObj).original}</s>
+                              </span>
+                            ) : (
+                              formatarCabecalhoData(dataObj)
+                            )}
                           </span>
                         </th>
                       );

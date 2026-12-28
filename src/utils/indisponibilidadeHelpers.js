@@ -1,4 +1,5 @@
 import { chaveLegada } from "./nomeExibicao";
+import { dataDeExibicao, adiamentoDoCulto } from "./dateHelper";
 
 /** Chave de indisponibilidade alinhada ao Firestore e à sidebar: "YYYY-MM-DD|turno" */
 export function chaveIndisponibilidadeColuna(dataObj) {
@@ -44,6 +45,7 @@ export function estaIndisponivelTodoMesFromSet(pessoa, datas, indispSet) {
  * Código curto do turno para bolinhas do painel: Q, DM, DN (ou abreviação de extra).
  */
 export function codigoTurnoIndisponibilidade(dataObj) {
+  if (adiamentoDoCulto(dataObj)) return "QUI";
   if (dataObj.turno === "manhã") return "DM";
   if (dataObj.turno === "noite") return "DN";
   if (dataObj.tipo === "quarta" || dataObj.turno === "único") return "Q";
@@ -55,7 +57,7 @@ export function codigoTurnoIndisponibilidade(dataObj) {
 
 /** Data compacta para bolinhas: "5/7" (sem zero à esquerda). */
 export function dataTurnoIndisponibilidadeCurta(dataStr) {
-  const [, mes, dia] = dataStr.split("-");
+  const [, mes, dia] = dataDeExibicao(dataStr).split("-");
   return `${Number(dia)}/${Number(mes)}`;
 }
 
@@ -64,7 +66,7 @@ export function descricaoTurnoIndisponibilidade(dataObj) {
   const codigo = codigoTurnoIndisponibilidade(dataObj);
   const data = dataTurnoIndisponibilidadeCurta(dataObj.data);
   const mapa = { Q: "Quarta", DM: "Domingo manhã", DN: "Domingo noite" };
-  const tipo = mapa[codigo] ?? (dataObj.descricao || codigo);
+  const tipo = adiamentoDoCulto(dataObj)?.diaSemana ?? mapa[codigo] ?? (dataObj.descricao || codigo);
   return `${tipo} ${data}`;
 }
 

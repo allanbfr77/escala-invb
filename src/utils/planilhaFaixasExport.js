@@ -1,3 +1,4 @@
+import { adiamentoDoCulto } from "./dateHelper";
 import {
   montarFaixasPlanilha,
   formatarCabecalhoData,
@@ -74,6 +75,9 @@ function escalaKey(dataObj, funcao) {
   return `${dataObj.data}-${turnoSalvo(dataObj)}-${funcao}`;
 }
 
+/** Destaque da coluna de um culto adiado. */
+const COR_ADIADO_EXPORT = { fundo: "#FAEEDA", texto: "#633806" };
+
 const COR_DISPONIVEL_LOUVOR_EXPORT = "#DC2626";
 
 function corDisponivelExport(ministerioId, LT) {
@@ -123,7 +127,15 @@ function buildBlocoFaixaHTML(faixa, { ministerioId, funcoes, escalas, LT, thBase
 
   let thead = `<tr><th style="${thBase}padding:12px 6px;text-align:center;vertical-align:middle;background:${LT.surface};color:${LT.text};font-size:${EXPORT_FONT.thFuncao}px;">FUNÇÃO</th>`;
   for (const dataObj of colunasAtivas) {
-    thead += `<th style="${thBase}padding:10px 4px;text-align:center;font-size:${EXPORT_FONT.thData}px;font-weight:600;background:${LT.surface};color:${LT.text};">${formatarCabecalhoData(dataObj)}</th>`;
+    const adiado = adiamentoDoCulto(dataObj);
+    const rotulo = adiado
+      ? `<div style="font-size:15px;">${adiado.diaSemana}</div>
+         <div>${formatarCabecalhoData(dataObj)}</div>
+         <div style="font-size:13px;font-weight:500;text-decoration:line-through;">${adiado.original}</div>`
+      : formatarCabecalhoData(dataObj);
+    const fundo = adiado ? COR_ADIADO_EXPORT.fundo : LT.surface;
+    const corTexto = adiado ? COR_ADIADO_EXPORT.texto : LT.text;
+    thead += `<th style="${thBase}padding:10px 4px;text-align:center;font-size:${EXPORT_FONT.thData}px;font-weight:600;background:${fundo};color:${corTexto};">${rotulo}</th>`;
   }
   thead += "</tr>";
 

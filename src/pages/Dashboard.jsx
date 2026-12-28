@@ -20,7 +20,7 @@ import { ministerioTemConfigPlanilhaFaixas } from "../utils/planilhaMinisterioCo
 import { funcoesPorMinisterio } from "../data/funcoes";
 import { pessoasPorMinisterio } from "../data/pessoas";
 import { podeEditarMinisterio, hasMasterAccess } from "../utils/permissions";
-import { formatarData } from "../utils/dateHelper";
+import { formatarData, adiamentoDoCulto } from "../utils/dateHelper";
 import { buildPlanilhaFaixasTableHTML } from "../utils/planilhaFaixasExport";
 import { nomeParaExibicao, normalizarNomePessoa, chaveLegada } from "../utils/nomeExibicao";
 import { estaIndisponivelTodoMesFromSet } from "../utils/indisponibilidadeHelpers";
@@ -122,11 +122,13 @@ function renderTurnoInlineExportHTML(label, turno, accentColor, options = {}) {
 function formatarDataExport(dataObj, accentColor) {
   const dataLabel = formatarData(dataObj.data, dataObj.turno, dataObj.descricao);
   const dataBase = dataLabel.replace(/\s+\((MANHÃ|NOITE)\)$/, "");
-  return renderTurnoInlineExportHTML(dataBase, dataObj.turno, accentColor, {
+  const html = renderTurnoInlineExportHTML(dataBase, dataObj.turno, accentColor, {
     gap: "4px",
     dotSize: 7,
     fontSize: "10px",
   });
+  const adiado = adiamentoDoCulto(dataObj);
+  return adiado ? `${html} <s style="opacity:0.7;">${adiado.original}</s>` : html;
 }
 
 const EXPORT_PLANILHA_WIDTH = 900;
@@ -361,7 +363,9 @@ function DashboardContent({ ministerioSelecionado, setMinisterioSelecionado, mes
         return nomesPorLower.get(chaveLegada(pessoa)) || formatarNomeTexto(pessoa);
       });
 
-      const ddmm = `${dataObj.data.slice(8, 10)}/${dataObj.data.slice(5, 7)}`;
+      const adiado = adiamentoDoCulto(dataObj);
+      const data = adiado ? adiado.novaData : dataObj.data;
+      const ddmm = `${data.slice(8, 10)}/${data.slice(5, 7)}${adiado ? ` (${adiado.diaSemana.toLowerCase()})` : ""}`;
       secoesMap.get(titulo).linhas.push(`${ddmm}- ${nomes.join("/ ")}`);
     });
 
